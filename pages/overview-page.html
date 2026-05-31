@@ -7,28 +7,44 @@
   <link rel="stylesheet" href="../assets/app.css">
 </head>
 <body data-page="overview">
-  <div class="page-shell">
-    <header class="topbar compact">
-      <div class="brand-block">
-        <a class="back-link" href="../index.html">←</a>
-        <div>
-          <div class="eyebrow">ZHUB</div>
-          <h1 id="pageTitle">Overview Page</h1>
-          <p id="pageSubtitle">Carregando configuracao...</p>
+  <div class="page-shell overview-shell">
+    <header class="sap-shellbar">
+      <div class="shell-left">
+        <a class="shell-icon" href="../index.html" aria-label="Voltar">←</a>
+        <div class="sap-logo" aria-label="SAP">SAP</div>
+        <div class="shell-app">
+          <strong id="overviewShellTitle">Carregando overview...</strong>
         </div>
       </div>
-      <button class="button button-secondary" id="copyStructureButton" type="button">Copiar estrutura</button>
+      <div class="shell-right">
+        <span class="shell-icon" aria-hidden="true">⌕</span>
+        <span class="shell-icon" aria-hidden="true">?</span>
+      </div>
     </header>
 
-    <main class="content-stack">
-      <section class="app-frame">
-        <div class="frame-header">
+    <main class="content-stack overview-stack">
+      <section class="app-frame overview-filter-frame">
+        <div class="pattern-header">
           <div>
-            <h2 id="overviewTitle">Carregando...</h2>
-            <p id="overviewSubtitle" class="muted"></p>
+            <h2 id="overviewPatternTitle">Standard*</h2>
+            <p id="overviewFilterSummary" class="muted"></p>
+          </div>
+          <div class="toolbar-icons">
+            <span class="icon-box" aria-hidden="true">⤴</span>
           </div>
         </div>
-        <div id="overviewCards" class="overview-grid"></div>
+
+        <div id="overviewFilters" class="overview-filter-grid"></div>
+
+        <div class="overview-filter-actions">
+          <button class="button button-link" id="overviewAdaptButton" type="button">Adapt Filters</button>
+          <button class="button button-primary analytical-go" id="overviewGoButton" type="button">Go</button>
+        </div>
+
+      </section>
+
+      <section class="overview-board">
+        <div id="overviewCards" class="overview-masonry"></div>
       </section>
     </main>
   </div>

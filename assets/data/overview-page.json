@@ -4,59 +4,120 @@
     "category": "Executivo",
     "description": "Ideal para cockpits, dashboards e monitoramento executivo.",
     "examples": [
-      "Visao de compras",
-      "Vendas",
+      "Visao de vendas",
+      "Projetos",
       "Financeiro",
-      "Producao"
+      "Operacoes"
     ],
-    "whenToUseShort": "Cockpit e cards",
+    "whenToUseShort": "Tiles e filtros",
     "page": "./pages/overview-page.html"
   },
   "overviewPage": {
     "title": "Overview Page",
-    "description": "Padrao para cockpit executivo com leitura rapida de cards e alertas.",
-    "header": {
-      "title": "Procurement Overview",
-      "subtitle": "Cockpit com cards para monitoramento de compras."
+    "description": "Padrao para cockpit com filtros no topo e diversos tiles de acompanhamento.",
+    "shellTitle": "My Sales Overview",
+    "patternTitle": "Standard*",
+    "filterSummary": "Filtered By (2): Region, Sales Office",
+    "actions": {
+      "adaptFilters": "Adapt Filters (1)",
+      "go": "Go"
     },
-    "cards": [
-      {
-        "title": "Pedidos aguardando aprovacao",
-        "description": "Volume atual na fila de aprovacao",
-        "value": "47",
-        "bar": "linear-gradient(90deg, #0a6ed1 0%, #7bb9ff 100%)"
-      },
-      {
-        "title": "Pedidos em atraso",
-        "description": "Itens fora do SLA esperado",
-        "value": "12",
-        "bar": "linear-gradient(90deg, #b96c00 0%, #ffc15d 100%)"
-      },
-      {
-        "title": "Fornecedores bloqueados",
-        "description": "Cadastros com pendencia critica",
-        "value": "08",
-        "bar": "linear-gradient(90deg, #b42318 0%, #ff9e96 100%)"
-      },
-      {
-        "title": "Valor comprado no mes",
-        "description": "Consolidado financeiro mensal",
-        "value": "R$ 9,3M",
-        "bar": "linear-gradient(90deg, #0a6ed1 0%, #7bb9ff 100%)"
-      },
-      {
-        "title": "Top fornecedores",
-        "description": "Atlas, Nova Supply e Prime Metal",
-        "value": "3 lideres",
-        "bar": "linear-gradient(90deg, #0a6ed1 0%, #7bb9ff 100%)"
-      },
-      {
-        "title": "Alertas criticos",
-        "description": "Integracoes com falha e compliance",
-        "value": "05",
-        "bar": "linear-gradient(90deg, #8396aa 0%, #d2dde9 100%)"
-      }
+    "filters": [
+      { "label": "*Display Currency:", "value": "USD" },
+      { "label": "Sold-To Party:", "value": "" },
+      { "label": "Sales Organization:", "value": "" },
+      { "label": "Distribution Channel:", "value": "" },
+      { "label": "Division:", "value": "" },
+      { "label": "Sales Office:", "value": "" },
+      { "label": "Sales Group:", "value": "" }
     ],
-    "copyText": "Overview Page\nEstrutura com grid de cards, indicadores e alertas para leitura executiva rapida."
+    "columns": [
+      [
+        {
+          "size": "tall",
+          "type": "list-table",
+          "title": "Blocked Credit Memo Requests",
+          "count": "5 of 1134",
+          "subtitle": "Sorted By: Last Changed / Created Date",
+          "columns": ["Credit Memo Request", "Overall Status", "Net Value"],
+          "rows": [
+            ["60002040", "Open", "20 EUR"],
+            ["60002022", "Open", "20 EUR"],
+            ["60002021", "Open", "20 EUR"],
+            ["60002013", "Open", "50 PLN"],
+            ["60002000", "Open", "20 EUR"]
+          ]
+        },
+        {
+          "size": "small",
+          "type": "quick-actions",
+          "title": "Quick Actions",
+          "actions": [
+            "Create Sales Order",
+            "Create Sales Quotation",
+            "Create Credit Memo Request"
+          ]
+        }
+      ],
+      [
+        {
+          "size": "tall",
+          "type": "kpi-chart",
+          "title": "Incoming Sales Orders",
+          "subtitle": "By Month in USD",
+          "value": "709,2",
+          "unit": "M",
+          "meta": ["Target 0,0M", "Deviation"],
+          "selectLabel": "1 Year",
+          "bars": [
+            { "label": "June", "value": 620 },
+            { "label": "July", "value": 28 },
+            { "label": "August", "value": 41 }
+          ]
+        },
+        {
+          "size": "small",
+          "type": "progress",
+          "title": "Sales Order Fulfillment",
+          "subtitle": "Monitor Issues",
+          "rows": [
+            ["In Order", 78, "10.948", "red"],
+            ["In Supply", 2, "42", "red"],
+            ["In Delivery", 4, "238", "red"],
+            ["In Invoice", 38, "5.572", "red"]
+          ]
+        }
+      ],
+      [
+        {
+          "size": "tall",
+          "type": "donut-status",
+          "title": "Overall Status - Aggregated",
+          "subtitle": "Active Projects",
+          "legendTitle": "Projects by Status",
+          "segments": [
+            { "value": 3, "color": "#5b95d1" },
+            { "value": 2, "color": "#ef7836" },
+            { "value": 2, "color": "#20b183" }
+          ]
+        },
+        {
+          "size": "small",
+          "type": "cost-chart",
+          "title": "Cost to Date - Timeline",
+          "subtitle": "Aggregated Across Active Projects in USD",
+          "value": "166.7",
+          "unit": "K",
+          "detail": "Actual Cost to Date",
+          "selectLabel": "Last 3 months",
+          "bars": [
+            { "label": "Actual", "value": 180 },
+            { "label": "Plan", "value": 640 }
+          ],
+          "legend": "Actual Cost and Planned Cost in USD"
+        }
+      ]
+    ],
+    "copyText": "Overview Page\nEstrutura com filtros no topo e diversos tiles com conteudos mistos como listas, KPI, graficos e acoes rapidas."
   }
 }

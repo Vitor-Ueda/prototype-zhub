@@ -448,20 +448,318 @@ function renderAnalytical(data) {
 
 function renderOverview(data) {
   const page = data.overviewPage;
-  document.getElementById("pageTitle").textContent = page.title;
-  document.getElementById("pageSubtitle").textContent = page.description;
-  document.getElementById("overviewTitle").textContent = page.header.title;
-  document.getElementById("overviewSubtitle").textContent = page.header.subtitle;
+  document.getElementById("overviewShellTitle").textContent = page.shellTitle;
+  document.getElementById("overviewPatternTitle").textContent = page.patternTitle;
+  document.getElementById("overviewFilterSummary").textContent = page.filterSummary;
+  document.getElementById("overviewAdaptButton").textContent = page.actions.adaptFilters;
+  document.getElementById("overviewGoButton").textContent = page.actions.go;
 
-  document.getElementById("overviewCards").innerHTML = page.cards.map((card) => `
-    <article class="overview-item">
-      <div>
-        <div class="overview-bar" style="background:${card.bar};"></div>
-        <h3 style="margin-top:16px;">${card.title}</h3>
-        <p class="muted" style="margin-top:8px;">${card.description}</p>
+  document.getElementById("overviewFilters").innerHTML = page.filters.map((filter) => `
+    <div class="analytical-filter">
+      <label>${filter.label}</label>
+      <div class="analytical-filter-control">
+        <input class="analytical-filter-input" type="text" value="${filter.value}">
+        <span class="analytical-filter-icon">⧉</span>
       </div>
-      <div class="overview-value">${card.value}</div>
-    </article>
+    </div>
+  `).join("");
+
+  function renderTile(tile) {
+    const tileClass = `overview-tile ${tile.size || "small"}`;
+
+    if (tile.type === "list-table") {
+      return `
+        <article class="${tileClass}">
+          <div class="tile-header">
+            <h3>${tile.title}</h3>
+            <span class="tile-count">${tile.count}</span>
+          </div>
+          <div class="tile-subtitle">${tile.subtitle}</div>
+          <div class="tile-divider"></div>
+          <div class="tile-list">
+            <div class="tile-list-row header">
+              ${tile.columns.map((column) => `<div>${column}</div>`).join("")}
+            </div>
+            ${tile.rows.map((row) => `
+              <div class="tile-list-row">
+                ${row.map((cell, index) => `<div class="${index === 1 && String(cell).includes("in ") ? "tile-status-orange" : ""}">${cell}</div>`).join("")}
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `;
+    }
+
+    if (tile.type === "contacts") {
+      return `
+        <article class="${tileClass}">
+          <div class="tile-header">
+            <h3>${tile.title}</h3>
+            <span class="tile-count">${tile.count}</span>
+          </div>
+          <div class="tile-subtitle">${tile.subtitle}</div>
+          <div class="tile-divider"></div>
+          <div class="tile-list">
+            <div class="tile-list-row header">
+              ${tile.columns.map((column) => `<div>${column}</div>`).join("")}
+            </div>
+            ${tile.rows.map((row) => `
+              <div class="tile-list-row">
+                <div>${row[0]}</div>
+                <div>${row[1]}</div>
+                <div class="tile-link">${row[2]}</div>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `;
+    }
+
+    if (tile.type === "returns") {
+      return `
+        <article class="${tileClass}">
+          <div class="tile-header">
+            <h3>${tile.title}</h3>
+            <span class="tile-count">${tile.count}</span>
+          </div>
+          <div class="tile-subtitle">${tile.subtitle}</div>
+          <div style="padding: 0 18px 12px;">
+            <select class="mini-select"><option>${tile.filterLabel}</option></select>
+          </div>
+          <div class="tile-list">
+            ${tile.rows.map((row) => `
+              <div class="tile-list-row two-cols">
+                <div>
+                  <div>${row[0]}</div>
+                  <div style="margin-top:8px;color:#7e868d;">${row[1]}</div>
+                  <div style="margin-top:6px;color:#7e868d;">${row[2]}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="tile-status-green">${row[3]}</div>
+                  <div style="margin-top:8px;">${row[4]}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `;
+    }
+
+    if (tile.type === "kpi-chart") {
+      const max = Math.max(...tile.bars.map((item) => item.value));
+      return `
+        <article class="${tileClass}">
+          <div class="tile-header">
+            <h3>${tile.title}</h3>
+          </div>
+          <div class="tile-subtitle">${tile.subtitle}</div>
+          <div class="kpi-big">↗ ${tile.value}<span class="kpi-unit">${tile.unit}</span></div>
+          <div class="kpi-meta">${tile.meta.map((item) => `<span>${item}</span>`).join("")}</div>
+          <select class="mini-select"><option>${tile.selectLabel}</option></select>
+          <div class="tile-divider"></div>
+          <div class="tile-chart-area">
+            <div class="tile-subtitle" style="padding:0 0 12px;">Net Value in USD</div>
+            <div class="tile-mini-bars columns-3">
+              ${tile.bars.map((bar) => `
+                <div class="tile-bar-col">
+                  <div class="tile-bar-stack">
+                    <div class="tile-bar" style="height:${(bar.value / max) * 100}%;"></div>
+                  </div>
+                  <div class="tile-axis-label">${bar.label}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="tile-legend-row">
+              <span><i class="legend-blue-box"></i>Current Period</span>
+              <span><i class="legend-black-line"></i>Previous Period</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    if (tile.type === "orders") {
+      return `
+        <article class="${tileClass}">
+          <div class="tile-header">
+            <h3>${tile.title}</h3>
+            <span class="tile-count">${tile.count}</span>
+          </div>
+          <div class="tile-subtitle">${tile.subtitle}</div>
+          <div class="tile-list">
+            ${tile.rows.map((row) => `
+              <div class="tile-list-row two-cols">
+                <div>
+                  <div>${row[0]}</div>
+                  <div style="margin-top:8px;color:#7d858d;">${row[1]}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="tile-status-green">${row[2]}</div>
+                  <div style="margin-top:8px;">${row[3]}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `;
+    }
+
+    if (tile.type === "progress") {
+      return `
+        <article class="${tileClass}">
+          <div class="tile-header">
+            <h3>${tile.title}</h3>
+          </div>
+          <div class="tile-subtitle">${tile.subtitle}</div>
+          <div class="progress-list">
+            ${tile.rows.map((row) => `
+              <div class="progress-row">
+                <div>${row[0]}</div>
+                <div class="progress-bar-track">
+                  <span class="progress-bar-fill ${row[3]}" style="width:${row[1]}%;"></span>
+                </div>
+                <div style="text-align:right;">${row[2]}</div>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `;
+    }
+
+    if (tile.type === "quick-actions") {
+      return `
+        <article class="${tileClass}">
+          <div class="tile-header">
+            <h3>${tile.title}</h3>
+          </div>
+          <div class="quick-actions">
+            ${tile.actions.map((action) => `
+              <div class="quick-action-row">
+                <span class="quick-action-icon">✎</span>
+                <span>${action}</span>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `;
+    }
+
+    if (tile.type === "budget-list") {
+      return `
+        <article class="${tileClass}">
+          <div class="tile-header">
+            <h3>${tile.title}</h3>
+            ${tile.count ? `<span class="tile-count">${tile.count}</span>` : ""}
+          </div>
+          <div class="tile-subtitle">${tile.subtitle}</div>
+          <div class="tile-list">
+            ${tile.rows.map((row) => `
+              <div class="tile-list-row one-main">
+                <div>
+                  <div>${row[0]}</div>
+                  <div style="margin-top:12px;color:#7d858d;">${row[2]}</div>
+                  <div style="margin-top:8px;color:#7d858d;">${row[4]}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div>${row[1]}</div>
+                  <div style="margin-top:12px;color:#7d858d;">${row[3]}</div>
+                  <div style="margin-top:8px;color:#7d858d;">${row[5]}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `;
+    }
+
+    if (tile.type === "cost-chart") {
+      const max = Math.max(...tile.bars.map((item) => item.value));
+      return `
+        <article class="${tileClass}">
+          <div class="tile-header">
+            <h3>${tile.title}</h3>
+          </div>
+          <div class="tile-subtitle">${tile.subtitle}</div>
+          <div class="kpi-big" style="color:#5f6a73;">${tile.value}<span class="kpi-unit">${tile.unit}</span></div>
+          <div class="tile-subtitle" style="padding-top:8px;">${tile.detail}</div>
+          ${tile.selectLabel ? `<select class="mini-select"><option>${tile.selectLabel}</option></select>` : ""}
+          <div class="tile-divider"></div>
+          <div class="tile-chart-area">
+            <div class="tile-mini-bars columns-2">
+              ${tile.bars.map((bar) => `
+                <div class="tile-bar-col">
+                  <div class="tile-bar-stack">
+                    <div class="tile-bar" style="height:${(bar.value / max) * 100}%;"></div>
+                  </div>
+                  <div class="tile-axis-label">${bar.label}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="tile-legend-row">
+              <span><i class="legend-blue-box"></i>${tile.legend}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    if (tile.type === "donut-status") {
+      const total = tile.segments.reduce((sum, item) => sum + item.value, 0);
+      let cursor = 0;
+      const conic = tile.segments.map((item) => {
+        const start = (cursor / total) * 100;
+        cursor += item.value;
+        const end = (cursor / total) * 100;
+        return `${item.color} ${start}% ${end}%`;
+      }).join(", ");
+
+      return `
+        <article class="${tileClass}">
+          <div class="tile-header">
+            <h3>${tile.title}</h3>
+          </div>
+          <div class="tile-subtitle">${tile.subtitle}</div>
+          <div class="tile-divider"></div>
+          <div class="tile-subtitle" style="padding-top:16px;">${tile.legendTitle}</div>
+          <div class="donut-wrap-overview">
+            <div class="overview-donut" style="background: conic-gradient(${conic});"></div>
+          </div>
+        </article>
+      `;
+    }
+
+    if (tile.type === "status-table") {
+      return `
+        <article class="${tileClass}">
+          <div class="tile-header">
+            <h3>${tile.title}</h3>
+            <span class="tile-count">${tile.count}</span>
+          </div>
+          <div class="tile-subtitle">${tile.subtitle}</div>
+          <div class="tile-divider"></div>
+          <div class="tile-list">
+            <div class="tile-list-row header">
+              ${tile.columns.map((column) => `<div>${column}</div>`).join("")}
+            </div>
+            ${tile.rows.map((row) => `
+              <div class="tile-list-row">
+                <div>${row[0]}</div>
+                <div class="${row[1] === "At Risk" ? "tile-status-orange" : row[1] === "On Track" ? "tile-status-green" : "tile-status-neutral"}">${row[1]}</div>
+                <div class="tile-status-neutral">${row[2]}</div>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `;
+    }
+
+    return "";
+  }
+
+  document.getElementById("overviewCards").innerHTML = page.columns.map((column) => `
+    <div class="overview-column">
+      ${column.map(renderTile).join("")}
+    </div>
   `).join("");
 
   setCopyBehavior("copyStructureButton", page.copyText);
