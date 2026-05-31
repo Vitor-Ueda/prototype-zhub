@@ -217,7 +217,6 @@ function renderAnalytical(data) {
   const tableView = document.getElementById("tableView");
   const chartViewButton = document.getElementById("chartViewButton");
   const tableViewButton = document.getElementById("tableViewButton");
-  const chartStyleGroup = document.getElementById("chartStyleGroup");
   const barStyleButton = document.getElementById("barStyleButton");
   const pieStyleButton = document.getElementById("pieStyleButton");
   const chartTitleEl = document.getElementById("analyticalChartTitle");
@@ -369,18 +368,31 @@ function renderAnalytical(data) {
       `Currency: ${filterState.currency} | Mode: ${filterState.comparison}`
     ].join("<br>");
 
-    chartTitleEl.textContent = chartStyle === "bar" ? filterState.comparison : category.pieTitle;
-    renderLegend(category.legend);
+    chartTitleEl.textContent = !chartStyle
+      ? "Selecione Barra ou Pizza"
+      : chartStyle === "bar"
+        ? filterState.comparison
+        : category.pieTitle;
     renderTable(category, filterState);
 
     if (chartStyle === "bar") {
+      legendEl.hidden = false;
+      renderLegend(category.legend);
       barChartView.hidden = false;
       pieChartView.hidden = true;
       renderBarChart(category, filterState);
-    } else {
+    } else if (chartStyle === "pie") {
+      legendEl.hidden = false;
+      renderLegend(category.legend);
       barChartView.hidden = true;
       pieChartView.hidden = false;
       renderPieChart(category);
+    } else {
+      legendEl.hidden = true;
+      barChartView.hidden = true;
+      pieChartView.hidden = true;
+      barChartView.innerHTML = "";
+      pieChartView.innerHTML = "";
     }
   }
 
@@ -390,7 +402,6 @@ function renderAnalytical(data) {
     tableView.hidden = chartMode;
     chartViewButton.classList.toggle("is-active", chartMode);
     tableViewButton.classList.toggle("is-active", !chartMode);
-    chartStyleGroup.hidden = !chartMode;
     barStyleButton.classList.toggle("is-active", chartStyle === "bar");
     pieStyleButton.classList.toggle("is-active", chartStyle === "pie");
   }
@@ -406,13 +417,13 @@ function renderAnalytical(data) {
   });
 
   barStyleButton.addEventListener("click", () => {
-    chartStyle = "bar";
+    chartStyle = chartStyle === "bar" ? null : "bar";
     renderAnalyticalContent();
     syncView();
   });
 
   pieStyleButton.addEventListener("click", () => {
-    chartStyle = "pie";
+    chartStyle = chartStyle === "pie" ? null : "pie";
     renderAnalyticalContent();
     syncView();
   });

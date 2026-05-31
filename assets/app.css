@@ -696,12 +696,6 @@ td {
   color: #fff;
 }
 
-.chart-style-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
 .chart-style-toggle.is-active {
   background: var(--primary);
   color: #fff;
@@ -711,19 +705,25 @@ td {
   position: relative;
 }
 
-.chart-type-popover {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
+.chart-type-inline {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px;
-  border: 1px solid #9bbbe0;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 10px 24px rgba(22, 50, 74, 0.16);
-  z-index: 5;
+  margin-top: 12px;
+}
+
+.chart-style-toggle {
+  width: auto;
+  min-width: 76px;
+  padding: 0 12px;
+}
+
+.chart-card-header > div:first-child {
+  min-width: 0;
+}
+
+.chart-legend {
+  margin-left: auto;
 }
 
 .content-view {

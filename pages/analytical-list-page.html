@@ -69,17 +69,19 @@
             <div class="analytical-toolbar-right">
               <button class="view-toggle is-active" id="chartViewButton" type="button" title="Grafico">▥</button>
               <button class="view-toggle" id="tableViewButton" type="button" title="Lista">▦</button>
-              <div id="chartTypePopover" class="chart-type-popover" hidden>
-                <button class="chart-style-toggle is-active" id="barStyleButton" type="button" title="Grafico de barras">▤</button>
-                <button class="chart-style-toggle" id="pieStyleButton" type="button" title="Grafico de pizza">◔</button>
-              </div>
             </div>
           </div>
 
           <div id="chartView" class="content-view">
             <section class="chart-card">
               <div class="chart-card-header">
-                <h3 id="analyticalChartTitle">Carregando grafico...</h3>
+                <div>
+                  <h3 id="analyticalChartTitle">Carregando grafico...</h3>
+                  <div id="chartTypeInline" class="chart-type-inline">
+                    <button class="chart-style-toggle is-active" id="barStyleButton" type="button" title="Grafico de barras">Barra</button>
+                    <button class="chart-style-toggle" id="pieStyleButton" type="button" title="Grafico de pizza">Pizza</button>
+                  </div>
+                </div>
                 <div id="chartLegend" class="chart-legend"></div>
               </div>
               <div id="barChartView" class="bar-chart-view"></div>
