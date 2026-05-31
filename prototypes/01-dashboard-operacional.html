@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZHUB | Dashboard Operacional</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="shell-bar">
+      <div class="shell-bar__title">
+        <div class="shell-bar__logo">Z</div>
+        <div>
+          <strong>ZHUB Platform</strong>
+          <div class="muted">Cockpit Operacional</div>
+        </div>
+      </div>
+      <div class="shell-bar__actions">
+        <span class="search-chip">Buscar processos, integrações ou usuários</span>
+        <a class="button button--secondary" href="../index.html">Voltar</a>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="page-header">
+        <div>
+          <span class="badge">Dashboard</span>
+          <h1>Visão geral do ecossistema ZHUB</h1>
+          <p>Resumo em tempo real dos fluxos críticos, integrações SAP e pendências operacionais.</p>
+        </div>
+        <div class="status-row">
+          <span class="status-pill status-pill--success">SLA geral 97,8%</span>
+          <span class="status-pill status-pill--info">Última atualização 14:32</span>
+        </div>
+      </section>
+
+      <section class="kpi-row">
+        <article class="metric-card">
+          <span class="caption">Processos ativos</span>
+          <strong>184</strong>
+          <span class="trend-up">+12 hoje</span>
+        </article>
+        <article class="metric-card">
+          <span class="caption">Pendências críticas</span>
+          <strong>09</strong>
+          <span class="trend-down">+3 nas últimas 2h</span>
+        </article>
+        <article class="metric-card">
+          <span class="caption">Integrações saudáveis</span>
+          <strong>26/28</strong>
+          <span class="trend-up">92,8% estabilidade</span>
+        </article>
+        <article class="metric-card">
+          <span class="caption">Aprovações aguardando</span>
+          <strong>17</strong>
+          <span class="trend-down">5 acima do prazo</span>
+        </article>
+      </section>
+
+      <section class="split-layout" style="margin-top: 1.25rem;">
+        <div class="grid">
+          <article class="section-card">
+            <div class="toolbar">
+              <span class="tab">Hoje</span>
+              <span class="tab">Últimos 7 dias</span>
+              <span class="tab">Operações SAP</span>
+            </div>
+            <h2 style="margin-top: 1rem;">Performance por domínio</h2>
+            <div class="chart-bars">
+              <div>
+                <strong>Compras</strong>
+                <div class="progress-bar"><span style="width: 91%;"></span></div>
+              </div>
+              <div>
+                <strong>Financeiro</strong>
+                <div class="progress-bar"><span style="width: 84%;"></span></div>
+              </div>
+              <div>
+                <strong>Suprimentos</strong>
+                <div class="progress-bar"><span style="width: 77%;"></span></div>
+              </div>
+              <div>
+                <strong>Fiscal</strong>
+                <div class="progress-bar"><span style="width: 96%;"></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="table-card">
+            <div class="toolbar">
+              <strong>Alertas recentes</strong>
+              <span class="status-pill status-pill--warning">4 merecem atenção</span>
+            </div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Fluxo</th>
+                  <th>Origem</th>
+                  <th>Status</th>
+                  <th>Responsável</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Pedido de compra 4500912</td>
+                  <td>S/4HANA</td>
+                  <td><span class="status-pill status-pill--error">Erro de integração</span></td>
+                  <td>Time Basis</td>
+                </tr>
+                <tr>
+                  <td>Cadastro fornecedor V2031</td>
+                  <td>MDG</td>
+                  <td><span class="status-pill status-pill--warning">Aguardando aprovação</span></td>
+                  <td>Compliance</td>
+                </tr>
+                <tr>
+                  <td>Liberação contrato CT-229</td>
+                  <td>ZHUB</td>
+                  <td><span class="status-pill status-pill--info">Em processamento</span></td>
+                  <td>Jurídico</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+
+        <aside class="panel">
+          <h2>Minha fila</h2>
+          <div class="list-stack" style="margin-top: 1rem;">
+            <div class="list-item">
+              <strong>Aprovar fornecedor Atlas Parts</strong>
+              <p class="muted">Prazo em 35 min</p>
+            </div>
+            <div class="list-item">
+              <strong>Revisar divergência de NF 903112</strong>
+              <p class="muted">Impacto alto no financeiro</p>
+            </div>
+            <div class="list-item">
+              <strong>Validar conector Ariba</strong>
+              <p class="muted">2 falhas nas últimas 24h</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

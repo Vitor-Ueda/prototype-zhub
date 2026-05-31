@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZHUB | List Report + Object Page</title>
+  <link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-page="list-report">
+  <div class="page-shell">
+    <header class="sap-shellbar">
+      <div class="shell-left">
+        <a class="shell-icon" href="../index.html" aria-label="Voltar">←</a>
+        <div class="sap-logo" aria-label="SAP">SAP</div>
+        <div class="shell-app">
+          <strong id="shellAppTitle">Carregando aplicacao...</strong>
+        </div>
+      </div>
+      <div class="shell-right">
+        <span class="shell-icon" aria-hidden="true">⌕</span>
+        <span class="shell-avatar" aria-hidden="true">◯</span>
+      </div>
+    </header>
+
+    <main class="content-stack">
+      <section class="app-frame">
+        <div class="pattern-header">
+          <div>
+            <h2 id="patternTitle">Carregando...</h2>
+          </div>
+          <div class="toolbar-icons">
+            <span class="icon-box" aria-hidden="true">⤴</span>
+            <span class="icon-box" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div id="filtersRow" class="filter-grid"></div>
+        <div class="pattern-actions">
+          <div class="collapse-handle" aria-hidden="false">
+          </div>
+          <div class="toolbar-actions">
+            <button class="button button-primary" id="startButton" type="button">Iniciar</button>
+            <button class="button button-link" id="adjustButton" type="button">Ajustar filtros</button>
+          </div>
+        </div>
+        <div class="section-title-row">
+          <h3 id="listSectionTitle">Carregando lista...</h3>
+        </div>
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead id="listTableHead"></thead>
+              <tbody id="listTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="detailOverlay" class="overlay-shell" hidden>
+    <div class="overlay-backdrop" id="overlayBackdrop"></div>
+    <section class="overlay-panel">
+      <div class="overlay-topbar">
+        <div>
+          <h2 id="detailTitle">Detalhes do registro</h2>
+          <p class="muted" id="detailSubtitle">Camada sobreposta aberta a partir da linha selecionada.</p>
+        </div>
+        <button class="button button-secondary" id="closeOverlayButton" type="button">Fechar</button>
+      </div>
+
+      <section class="detail-card overlay-card">
+        <div id="detailGrid" class="detail-grid-columns"></div>
+      </section>
+
+      <section class="table-card overlay-card">
+        <div class="section-title-row">
+          <h3 id="itemsSectionTitle">Estruturas complementares</h3>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead id="detailItemsHead"></thead>
+            <tbody id="detailItemsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

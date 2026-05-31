@@ -1,0 +1,445 @@
+:root {
+  --sap-background: #f5f6f7;
+  --sap-surface: #ffffff;
+  --sap-surface-alt: #eef3f8;
+  --sap-shell: #0a6ed1;
+  --sap-shell-dark: #0854a0;
+  --sap-text: #1d2d3e;
+  --sap-text-soft: #556b82;
+  --sap-border: #d5dbe3;
+  --sap-accent: #0a6ed1;
+  --sap-accent-soft: #d9ebff;
+  --sap-success: #1e8449;
+  --sap-warning: #c87b00;
+  --sap-error: #bb0000;
+  --sap-shadow: 0 0.625rem 1.5rem rgba(29, 45, 62, 0.08);
+  --sap-radius: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "72", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(10, 110, 209, 0.12), transparent 30%),
+    linear-gradient(180deg, #f8fbff 0%, var(--sap-background) 45%, #edf2f7 100%);
+  color: var(--sap-text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.landing-page .shell,
+.app-shell {
+  min-height: 100vh;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+}
+
+.sidebar {
+  padding: 2rem;
+  background: linear-gradient(180deg, #f7fbff 0%, #edf4fb 100%);
+  border-right: 1px solid rgba(10, 110, 209, 0.12);
+}
+
+.brand h1,
+.hero-card h2,
+.page-header h1,
+.section-card h2,
+.tile h3,
+.metric-card strong {
+  margin: 0;
+}
+
+.brand__eyebrow,
+.badge,
+.micro-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.brand__eyebrow,
+.badge {
+  color: var(--sap-shell-dark);
+  background: var(--sap-accent-soft);
+}
+
+.nav-card,
+.hero-card,
+.tile,
+.section-card,
+.metric-card,
+.table-card,
+.panel,
+.list-item,
+.approval-item,
+.timeline-item,
+.stat-strip {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(213, 219, 227, 0.9);
+  border-radius: var(--sap-radius);
+  box-shadow: var(--sap-shadow);
+  backdrop-filter: blur(10px);
+}
+
+.nav-card {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+.nav-card a {
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  color: var(--sap-text-soft);
+  transition: 0.2s ease;
+}
+
+.nav-card a:hover,
+.nav-card a.is-active {
+  background: var(--sap-accent-soft);
+  color: var(--sap-shell-dark);
+}
+
+.content,
+.app-main {
+  padding: 2rem;
+}
+
+.hero-card,
+.section-card,
+.table-card,
+.panel {
+  padding: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tile {
+  padding: 1.4rem;
+}
+
+.tile--wide {
+  grid-column: span 2;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  font-weight: 700;
+}
+
+.button--primary {
+  background: var(--sap-shell);
+  color: #fff;
+}
+
+.button--secondary {
+  background: #fff;
+  color: var(--sap-shell);
+  border-color: rgba(10, 110, 209, 0.25);
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--sap-text-soft);
+  border-color: var(--sap-border);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: 72px 1fr;
+}
+
+.shell-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.5rem;
+  color: #fff;
+  background: linear-gradient(90deg, var(--sap-shell-dark) 0%, var(--sap-shell) 100%);
+}
+
+.shell-bar__title {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.shell-bar__logo {
+  width: 2.3rem;
+  height: 2.3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.18);
+  font-weight: 700;
+}
+
+.shell-bar__actions,
+.toolbar,
+.inline-actions,
+.tab-row,
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.search-chip,
+.status-pill,
+.tab,
+.mini-card {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--sap-border);
+  background: #fff;
+  color: var(--sap-text-soft);
+  font-size: 0.9rem;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-header p,
+.section-card p,
+.tile p,
+.muted {
+  color: var(--sap-text-soft);
+}
+
+.metric-card {
+  padding: 1.25rem;
+}
+
+.metric-card strong {
+  display: block;
+  font-size: 2rem;
+  margin-top: 0.5rem;
+}
+
+.trend-up {
+  color: var(--sap-success);
+}
+
+.trend-down {
+  color: var(--sap-error);
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.25rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.95rem 0.8rem;
+  border-bottom: 1px solid #ebf0f5;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.table th {
+  color: var(--sap-text-soft);
+  font-weight: 700;
+}
+
+.status-pill {
+  border: none;
+}
+
+.status-pill--success {
+  background: rgba(30, 132, 73, 0.12);
+  color: var(--sap-success);
+}
+
+.status-pill--warning {
+  background: rgba(200, 123, 0, 0.12);
+  color: var(--sap-warning);
+}
+
+.status-pill--error {
+  background: rgba(187, 0, 0, 0.12);
+  color: var(--sap-error);
+}
+
+.status-pill--info {
+  background: rgba(10, 110, 209, 0.12);
+  color: var(--sap-shell-dark);
+}
+
+.list-stack,
+.timeline,
+.approval-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.list-item,
+.approval-item,
+.timeline-item,
+.stat-strip {
+  padding: 1rem 1.1rem;
+}
+
+.kpi-row,
+.filters-row,
+.info-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.kpi-row {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.filters-row {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.info-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field label,
+.caption {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--sap-text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.field span,
+.field div {
+  min-height: 2.8rem;
+  display: flex;
+  align-items: center;
+  padding: 0 0.9rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--sap-border);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.progress-bar {
+  position: relative;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: #e3ebf4;
+  overflow: hidden;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--sap-shell) 0%, #47a0ff 100%);
+}
+
+.chart-bars {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.chart-bars div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.chart-bars strong {
+  font-size: 0.92rem;
+}
+
+.chart-bars .progress-bar {
+  height: 0.8rem;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 1120px) {
+  .shell,
+  .split-layout,
+  .two-column,
+  .kpi-row,
+  .filters-row,
+  .grid--2,
+  .grid--3,
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tile--wide {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .content,
+  .app-main,
+  .sidebar {
+    padding: 1rem;
+  }
+
+  .page-header,
+  .shell-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+}

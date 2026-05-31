@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZHUB | Detalhe do Processo</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="shell-bar">
+      <div class="shell-bar__title">
+        <div class="shell-bar__logo">Z</div>
+        <div>
+          <strong>ZHUB Platform</strong>
+          <div class="muted">Object Page</div>
+        </div>
+      </div>
+      <div class="shell-bar__actions">
+        <a class="button button--secondary" href="./02-lista-processos.html">Voltar à lista</a>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="page-header">
+        <div>
+          <span class="badge">Processo ZP-20384</span>
+          <h1>Cadastro de fornecedor Atlas Parts</h1>
+          <p>Fluxo de onboarding com integração MDG, validação fiscal e aprovação de compliance.</p>
+        </div>
+        <div class="inline-actions">
+          <span class="status-pill status-pill--warning">Em aprovação</span>
+          <a class="button button--primary" href="./04-aprovacao-workflow.html">Aprovar</a>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="info-grid">
+          <div class="field">
+            <label>Solicitante</label>
+            <div>Marina Lopes</div>
+          </div>
+          <div class="field">
+            <label>Empresa</label>
+            <div>1000 - ZHUB Brasil</div>
+          </div>
+          <div class="field">
+            <label>Categoria</label>
+            <div>Fornecedor de peças industriais</div>
+          </div>
+          <div class="field">
+            <label>Prazo de conclusão</label>
+            <div>30/05/2026 às 16:00</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="two-column" style="margin-top: 1.25rem;">
+        <div class="grid">
+          <article class="section-card">
+            <h2>Etapas do fluxo</h2>
+            <div class="timeline" style="margin-top: 1rem;">
+              <div class="timeline-item">
+                <strong>1. Solicitação criada</strong>
+                <p class="muted">29/05/2026 às 09:12 por Marina Lopes</p>
+              </div>
+              <div class="timeline-item">
+                <strong>2. Validação cadastral</strong>
+                <p class="muted">Documento fiscal e dados bancários conferidos automaticamente.</p>
+              </div>
+              <div class="timeline-item">
+                <strong>3. Aprovação de compliance</strong>
+                <p class="muted">Etapa atual. Responsável: Júlia Andrade.</p>
+              </div>
+              <div class="timeline-item">
+                <strong>4. Publicação no ERP</strong>
+                <p class="muted">Próxima ação após aprovação final.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="table-card">
+            <h2>Documentos anexos</h2>
+            <table class="table" style="margin-top: 0.75rem;">
+              <thead>
+                <tr>
+                  <th>Documento</th>
+                  <th>Versão</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Contrato social</td>
+                  <td>v3</td>
+                  <td><span class="status-pill status-pill--success">Validado</span></td>
+                </tr>
+                <tr>
+                  <td>Comprovante bancário</td>
+                  <td>v1</td>
+                  <td><span class="status-pill status-pill--success">Validado</span></td>
+                </tr>
+                <tr>
+                  <td>Questionário LGPD</td>
+                  <td>v2</td>
+                  <td><span class="status-pill status-pill--warning">Revisão pendente</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+
+        <aside class="panel">
+          <h2>Resumo executivo</h2>
+          <div class="list-stack" style="margin-top: 1rem;">
+            <div class="stat-strip">
+              <span class="caption">Risco</span>
+              <strong>Médio</strong>
+            </div>
+            <div class="stat-strip">
+              <span class="caption">SLA consumido</span>
+              <div class="progress-bar" style="margin-top: 0.5rem;"><span style="width: 68%;"></span></div>
+            </div>
+            <div class="stat-strip">
+              <span class="caption">Observação</span>
+              <p class="muted">Pendência ligada ao questionário LGPD e checklist de sanções.</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

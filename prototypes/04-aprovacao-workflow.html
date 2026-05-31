@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZHUB | Aprovação e Workflow</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="shell-bar">
+      <div class="shell-bar__title">
+        <div class="shell-bar__logo">Z</div>
+        <div>
+          <strong>ZHUB Platform</strong>
+          <div class="muted">My Inbox</div>
+        </div>
+      </div>
+      <div class="shell-bar__actions">
+        <a class="button button--secondary" href="./03-detalhe-processo.html">Ver detalhe</a>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="page-header">
+        <div>
+          <span class="badge">Workflow</span>
+          <h1>Fila de aprovações</h1>
+          <p>Experiência inspirada em inbox Fiori para priorização, decisão e colaboração.</p>
+        </div>
+        <div class="inline-actions">
+          <span class="status-pill status-pill--warning">17 itens aguardando</span>
+        </div>
+      </section>
+
+      <section class="split-layout">
+        <div class="panel">
+          <div class="approval-list">
+            <div class="approval-item">
+              <div class="toolbar">
+                <strong>ZP-20384 | Atlas Parts</strong>
+                <span class="status-pill status-pill--warning">Urgente</span>
+              </div>
+              <p class="muted">Cadastro de fornecedor com pendência de compliance. Valor estimado anual: R$ 1,2M.</p>
+            </div>
+            <div class="approval-item">
+              <div class="toolbar">
+                <strong>ZP-20372 | Conector Ariba</strong>
+                <span class="status-pill status-pill--error">Bloqueado</span>
+              </div>
+              <p class="muted">Falha técnica impedindo sincronização de pedidos. Requer aceite para contingência.</p>
+            </div>
+            <div class="approval-item">
+              <div class="toolbar">
+                <strong>ZP-20361 | Renovação contratual</strong>
+                <span class="status-pill status-pill--info">Hoje</span>
+              </div>
+              <p class="muted">Fluxo jurídico com revisão de cláusulas automáticas e assinatura digital.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <h2>Decisão rápida</h2>
+          <div class="list-stack" style="margin-top: 1rem;">
+            <div class="field">
+              <label>Parecer</label>
+              <div>Aprovado com ressalva documental</div>
+            </div>
+            <div class="field">
+              <label>Comentário</label>
+              <div>Prosseguir após reenvio do questionário LGPD atualizado.</div>
+            </div>
+            <div class="inline-actions">
+              <a class="button button--primary" href="./05-analytics-configuracoes.html">Aprovar</a>
+              <a class="button button--secondary" href="./03-detalhe-processo.html">Solicitar ajuste</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

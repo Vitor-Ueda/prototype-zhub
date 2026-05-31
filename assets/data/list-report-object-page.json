@@ -1,0 +1,181 @@
+{
+  "prototypeMeta": {
+    "title": "List Report + Object Page",
+    "category": "Transacional",
+    "description": "Ideal para cadastros, documentos e processos transacionais.",
+    "examples": [
+      "Pedidos de compra",
+      "Ordens de venda",
+      "Business partner",
+      "Materiais"
+    ],
+    "whenToUseShort": "Lista e detalhe",
+    "page": "./pages/list-report-object-page.html"
+  },
+  "listReportPage": {
+    "title": "List Report + Object Page",
+    "description": "Padrao para trabalhar com dados de cabecalho e abrir os itens em uma camada sobreposta.",
+    "shellTitle": "Evento de Prorrogacao de Beneficio Fiscal",
+    "patternTitle": "Padrao",
+    "header": {
+      "title": "Evento de Prorrogacao de Beneficio Fiscal",
+      "subtitle": "Estrutura baseada em filtros de cabecalho e listagem principal."
+    },
+    "actions": {
+      "primary": "Iniciar",
+      "secondary": "Ajustar filtros"
+    },
+    "filters": [
+      { "key": "documento", "label": "N documento", "value": "", "placeholder": "" },
+      { "key": "data", "label": "Data", "value": "", "placeholder": "" },
+      { "key": "status", "label": "Status do documento", "value": "", "placeholder": "" },
+      { "key": "empresa", "label": "Empresa", "value": "", "placeholder": "" },
+      { "key": "localNegocio", "label": "Local de negocio", "value": "", "placeholder": "" },
+      { "key": "ufRecebedor", "label": "UF Recebedor", "value": "", "placeholder": "" },
+      { "key": "ufCentro", "label": "UF Centro", "value": "", "placeholder": "" }
+    ],
+    "listSectionTitle": "Cabecalho Nota Fiscal (12.480)",
+    "columns": [
+      "N documento",
+      "Local",
+      "Status NF-e",
+      "UF Receb.",
+      "N da NF-e",
+      "Criado em",
+      "Dt. Proc.",
+      "Hrs. Proc.",
+      "Modificado por",
+      "Empresa",
+      "ID Parceiro"
+    ],
+    "rows": [
+      {
+        "id": "NF-20481",
+        "cells": ["NF-20481", "0101", "Aprovado", "PR", "881245", "31.05.2026", "31.05.2026", "08:42:17", "MROCHA", "ZBRL", "440178"],
+        "filterMap": {
+          "documento": "NF-20481",
+          "data": "31.05.2026",
+          "status": "Aprovado",
+          "empresa": "ZBRL",
+          "localNegocio": "Unidade Sul",
+          "ufRecebedor": "PR",
+          "ufCentro": "SP"
+        },
+        "detailTitle": "Itens da Nota Fiscal NF-20481",
+        "detailGroups": [
+          [
+            { "label": "N documento", "value": "NF-20481" },
+            { "label": "Local", "value": "0101" },
+            { "label": "Status NF-e", "value": "Aprovado" },
+            { "label": "UF Recebedor", "value": "PR" }
+          ],
+          [
+            { "label": "N da NF-e", "value": "881245" },
+            { "label": "Criado em", "value": "31.05.2026" },
+            { "label": "Data processamento", "value": "31.05.2026" },
+            { "label": "Hrs processamento", "value": "08:42:17" }
+          ],
+          [
+            { "label": "Modificado por", "value": "MROCHA" },
+            { "label": "Empresa", "value": "ZBRL" },
+            { "label": "ID parceiro", "value": "440178" }
+          ]
+        ],
+        "items": {
+          "columns": ["N documento", "N item", "Categoria", "Material", "UF Centro", "Valor", "Quantidade", "Qtd disponivel"],
+          "rows": [
+            ["NF-20481", "10", "INS-A", "MAT-44091", "SP", "8.420,00 BRL", "12 UN", "12 UN"],
+            ["NF-20481", "20", "INS-B", "MAT-55102", "SP", "3.180,00 BRL", "4 UN", "4 UN"],
+            ["NF-20481", "30", "SERV-C", "SRV-77110", "SP", "1.250,00 BRL", "1 UN", "1 UN"]
+          ]
+        }
+      },
+      {
+        "id": "NF-20465",
+        "cells": ["NF-20465", "0103", "Em analise", "RS", "881102", "30.05.2026", "30.05.2026", "16:11:44", "LCOSTA", "ZBRL", "440212"],
+        "filterMap": {
+          "documento": "NF-20465",
+          "data": "30.05.2026",
+          "status": "Em analise",
+          "empresa": "ZBRL",
+          "localNegocio": "Filial Serra",
+          "ufRecebedor": "RS",
+          "ufCentro": "SP"
+        },
+        "detailTitle": "Itens da Nota Fiscal NF-20465",
+        "detailGroups": [
+          [
+            { "label": "N documento", "value": "NF-20465" },
+            { "label": "Local", "value": "0103" },
+            { "label": "Status NF-e", "value": "Em analise" },
+            { "label": "UF Recebedor", "value": "RS" }
+          ],
+          [
+            { "label": "N da NF-e", "value": "881102" },
+            { "label": "Criado em", "value": "30.05.2026" },
+            { "label": "Data processamento", "value": "30.05.2026" },
+            { "label": "Hrs processamento", "value": "16:11:44" }
+          ],
+          [
+            { "label": "Modificado por", "value": "LCOSTA" },
+            { "label": "Empresa", "value": "ZBRL" },
+            { "label": "ID parceiro", "value": "440212" }
+          ]
+        ],
+        "items": {
+          "columns": ["N documento", "N item", "Categoria", "Material", "UF Centro", "Valor", "Quantidade", "Qtd disponivel"],
+          "rows": [
+            ["NF-20465", "10", "MAT-A", "MAT-12980", "SP", "5.600,00 BRL", "7 UN", "7 UN"],
+            ["NF-20465", "20", "MAT-B", "MAT-99311", "SP", "1.980,00 BRL", "2 UN", "2 UN"]
+          ]
+        }
+      },
+      {
+        "id": "NF-20412",
+        "cells": ["NF-20412", "0108", "Pendente", "MG", "880944", "29.05.2026", "29.05.2026", "10:05:12", "RMELO", "ZMIN", "440309"],
+        "filterMap": {
+          "documento": "NF-20412",
+          "data": "29.05.2026",
+          "status": "Pendente",
+          "empresa": "ZMIN",
+          "localNegocio": "Centro Minas",
+          "ufRecebedor": "MG",
+          "ufCentro": "SP"
+        },
+        "detailTitle": "Itens da Nota Fiscal NF-20412",
+        "detailGroups": [
+          [
+            { "label": "N documento", "value": "NF-20412" },
+            { "label": "Local", "value": "0108" },
+            { "label": "Status NF-e", "value": "Pendente" },
+            { "label": "UF Recebedor", "value": "MG" }
+          ],
+          [
+            { "label": "N da NF-e", "value": "880944" },
+            { "label": "Criado em", "value": "29.05.2026" },
+            { "label": "Data processamento", "value": "29.05.2026" },
+            { "label": "Hrs processamento", "value": "10:05:12" }
+          ],
+          [
+            { "label": "Modificado por", "value": "RMELO" },
+            { "label": "Empresa", "value": "ZMIN" },
+            { "label": "ID parceiro", "value": "440309" }
+          ]
+        ],
+        "items": {
+          "columns": ["N documento", "N item", "Categoria", "Material", "UF Centro", "Valor", "Quantidade", "Qtd disponivel"],
+          "rows": [
+            ["NF-20412", "10", "EMB-A", "MAT-70021", "SP", "2.740,00 BRL", "6 CX", "6 CX"],
+            ["NF-20412", "20", "EMB-B", "MAT-70022", "SP", "1.460,00 BRL", "3 CX", "3 CX"],
+            ["NF-20412", "30", "EMB-C", "MAT-70023", "SP", "980,00 BRL", "2 CX", "2 CX"]
+          ]
+        }
+      }
+    ],
+    "detail": {
+      "itemsTitle": "Itens Nota Fiscal",
+      "subtitle": "Dados complementares do documento selecionado e seus itens."
+    },
+    "copyText": "List Report + Object Page\nEstrutura com area de cabecalho, filtros operacionais, grade principal de cabecalhos e abertura dos itens em camada sobreposta.\nTodos os dados desta versao sao ficticios."
+  }
+}

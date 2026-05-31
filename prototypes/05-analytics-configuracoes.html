@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZHUB | Analytics e Configurações</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="shell-bar">
+      <div class="shell-bar__title">
+        <div class="shell-bar__logo">Z</div>
+        <div>
+          <strong>ZHUB Platform</strong>
+          <div class="muted">Analytics & Settings</div>
+        </div>
+      </div>
+      <div class="shell-bar__actions">
+        <a class="button button--secondary" href="../index.html">Voltar</a>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="page-header">
+        <div>
+          <span class="badge">Governança</span>
+          <h1>Indicadores e parâmetros</h1>
+          <p>Modelo híbrido para monitoramento executivo e administração funcional.</p>
+        </div>
+        <div class="inline-actions">
+          <span class="status-pill status-pill--success">Ambiente produtivo estável</span>
+        </div>
+      </section>
+
+      <section class="kpi-row">
+        <article class="metric-card">
+          <span class="caption">Usuários ativos</span>
+          <strong>428</strong>
+          <span class="trend-up">+8% no mês</span>
+        </article>
+        <article class="metric-card">
+          <span class="caption">Tempo médio por fluxo</span>
+          <strong>18h</strong>
+          <span class="trend-up">-11% vs. abril</span>
+        </article>
+        <article class="metric-card">
+          <span class="caption">Reprocessamentos</span>
+          <strong>23</strong>
+          <span class="trend-down">acima da meta</span>
+        </article>
+        <article class="metric-card">
+          <span class="caption">Conectores ativos</span>
+          <strong>14</strong>
+          <span class="trend-up">todos versionados</span>
+        </article>
+      </section>
+
+      <section class="two-column" style="margin-top: 1.25rem;">
+        <div class="grid">
+          <article class="section-card">
+            <h2>Performance por etapa</h2>
+            <div class="chart-bars">
+              <div>
+                <strong>Criação</strong>
+                <div class="progress-bar"><span style="width: 88%;"></span></div>
+              </div>
+              <div>
+                <strong>Validação</strong>
+                <div class="progress-bar"><span style="width: 73%;"></span></div>
+              </div>
+              <div>
+                <strong>Aprovação</strong>
+                <div class="progress-bar"><span style="width: 69%;"></span></div>
+              </div>
+              <div>
+                <strong>Publicação</strong>
+                <div class="progress-bar"><span style="width: 94%;"></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="table-card">
+            <h2>Integrações</h2>
+            <table class="table" style="margin-top: 0.75rem;">
+              <thead>
+                <tr>
+                  <th>Conector</th>
+                  <th>Ambiente</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>S/4HANA Core</td>
+                  <td>PRD</td>
+                  <td><span class="status-pill status-pill--success">Operando</span></td>
+                </tr>
+                <tr>
+                  <td>Ariba Buying</td>
+                  <td>PRD</td>
+                  <td><span class="status-pill status-pill--warning">Latência alta</span></td>
+                </tr>
+                <tr>
+                  <td>MDG Supplier</td>
+                  <td>QAS</td>
+                  <td><span class="status-pill status-pill--info">Em homologação</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+
+        <aside class="panel">
+          <h2>Parâmetros principais</h2>
+          <div class="list-stack" style="margin-top: 1rem;">
+            <div class="field">
+              <label>SLA padrão</label>
+              <div>24 horas</div>
+            </div>
+            <div class="field">
+              <label>Escalonamento automático</label>
+              <div>Ativado após 80% do prazo</div>
+            </div>
+            <div class="field">
+              <label>Canal de alerta</label>
+              <div>Microsoft Teams + E-mail</div>
+            </div>
+            <div class="inline-actions">
+              <a class="button button--primary" href="./01-dashboard-operacional.html">Salvar ajustes</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "prototypeMeta": {
+    "title": "Overview Page",
+    "category": "Executivo",
+    "description": "Ideal para cockpits, dashboards e monitoramento executivo.",
+    "examples": [
+      "Visao de compras",
+      "Vendas",
+      "Financeiro",
+      "Producao"
+    ],
+    "whenToUseShort": "Cockpit e cards",
+    "page": "./pages/overview-page.html"
+  },
+  "overviewPage": {
+    "title": "Overview Page",
+    "description": "Padrao para cockpit executivo com leitura rapida de cards e alertas.",
+    "header": {
+      "title": "Procurement Overview",
+      "subtitle": "Cockpit com cards para monitoramento de compras."
+    },
+    "cards": [
+      {
+        "title": "Pedidos aguardando aprovacao",
+        "description": "Volume atual na fila de aprovacao",
+        "value": "47",
+        "bar": "linear-gradient(90deg, #0a6ed1 0%, #7bb9ff 100%)"
+      },
+      {
+        "title": "Pedidos em atraso",
+        "description": "Itens fora do SLA esperado",
+        "value": "12",
+        "bar": "linear-gradient(90deg, #b96c00 0%, #ffc15d 100%)"
+      },
+      {
+        "title": "Fornecedores bloqueados",
+        "description": "Cadastros com pendencia critica",
+        "value": "08",
+        "bar": "linear-gradient(90deg, #b42318 0%, #ff9e96 100%)"
+      },
+      {
+        "title": "Valor comprado no mes",
+        "description": "Consolidado financeiro mensal",
+        "value": "R$ 9,3M",
+        "bar": "linear-gradient(90deg, #0a6ed1 0%, #7bb9ff 100%)"
+      },
+      {
+        "title": "Top fornecedores",
+        "description": "Atlas, Nova Supply e Prime Metal",
+        "value": "3 lideres",
+        "bar": "linear-gradient(90deg, #0a6ed1 0%, #7bb9ff 100%)"
+      },
+      {
+        "title": "Alertas criticos",
+        "description": "Integracoes com falha e compliance",
+        "value": "05",
+        "bar": "linear-gradient(90deg, #8396aa 0%, #d2dde9 100%)"
+      }
+    ],
+    "copyText": "Overview Page\nEstrutura com grid de cards, indicadores e alertas para leitura executiva rapida."
+  }
+}

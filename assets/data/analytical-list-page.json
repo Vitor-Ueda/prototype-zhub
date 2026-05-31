@@ -1,0 +1,294 @@
+{
+  "prototypeMeta": {
+    "title": "Analytical List Page",
+    "category": "Analitico",
+    "description": "Ideal para analise de dados, KPIs e tomada de decisao.",
+    "examples": [
+      "Performance de inventario",
+      "Compras",
+      "Estoque",
+      "Fluxo de caixa"
+    ],
+    "whenToUseShort": "Grafico ou lista",
+    "page": "./pages/analytical-list-page.html"
+  },
+  "analyticalPage": {
+    "title": "Analytical List Page",
+    "description": "Padrao para alternar entre tabela e grafico com base nos filtros ativos.",
+    "shellTitle": "Inventory KPI Analysis",
+    "patternTitle": "Standard*",
+    "header": {
+      "title": "Inventory KPI Analysis",
+      "subtitle": "Visao analitica com filtros, categorias e alternancia entre tabela e graficos."
+    },
+    "actions": {
+      "adaptFilters": "Adapt Filters (3)",
+      "go": "Go",
+      "applyScope": "Apply to Chart or Table"
+    },
+    "filters": [
+      {
+        "key": "currency",
+        "label": "Display Currency:*",
+        "type": "select",
+        "value": "EUR",
+        "options": ["EUR", "USD", "BRL"]
+      },
+      {
+        "key": "comparison",
+        "label": "Comparison of:*",
+        "type": "select",
+        "value": "2 Years in Months",
+        "options": ["2 Years in Months", "12 Months", "Quarterly"]
+      },
+      {
+        "key": "referenceDate",
+        "label": "Reference Date:*",
+        "type": "date",
+        "value": "31.10.2020"
+      }
+    ],
+    "comparisonText": [
+      "Comparison Timeframe: 01.11.2019 - 31.10.2020 (Reference Period)",
+      "01.11.2018 - 31.10.2019 (Previous Period)"
+    ],
+    "sidebarTitle": "Inventory KPI Filters",
+    "categories": [
+      {
+        "id": "stock-changes",
+        "label": "Stock Changes",
+        "chartTitle": "2 Years in Months",
+        "legend": [
+          { "label": "Stock Value (Prev. Period)", "color": "#5b95d1" },
+          { "label": "Stock Value (Ref. Period)", "color": "#ef7836" }
+        ],
+        "chartBars": [
+          { "label": "Nov 2019", "previous": 105, "reference": 262 },
+          { "label": "Dec", "previous": 168, "reference": 266 },
+          { "label": "Jan 2020", "previous": 184, "reference": 267 },
+          { "label": "Feb", "previous": 191, "reference": 267 },
+          { "label": "Mar", "previous": 203, "reference": 267 },
+          { "label": "Apr", "previous": 203, "reference": 267 },
+          { "label": "May", "previous": 202, "reference": 268 },
+          { "label": "Jun", "previous": 203, "reference": 321 },
+          { "label": "Jul", "previous": 228, "reference": 317 },
+          { "label": "Aug", "previous": 258, "reference": 317 },
+          { "label": "Sep", "previous": 258, "reference": 356 }
+        ],
+        "pieTitle": "Stock Value Share by Period",
+        "pieSegments": [
+          { "label": "Prev. Period", "value": 2209, "color": "#5b95d1" },
+          { "label": "Ref. Period", "value": 3158, "color": "#ef7836" }
+        ],
+        "table": {
+          "title": "Stock Changes Table",
+          "columns": [
+            "Reference Period",
+            "Plant",
+            "Material Group",
+            "Material",
+            "Stock Value (Ref. Period)",
+            "Stock Value CC Currency (Ref. Period)",
+            "Stock Quantity (Ref. Period)",
+            "Previous Period"
+          ],
+          "rows": [
+            ["September 2020", "Plant 0001 (0001)", "Tools (01)", "Rotor Kit Alpha (290)", "742,50 EUR", "742,50 EUR", "550,000 EA", "September 2019"],
+            ["September 2020", "Plant 0001 (0001)", "Tools (01)", "Module Core Sigma (430)", "5.688,00 EUR", "5.688,00 EUR", "900,000 PC", "September 2019"],
+            ["September 2020", "Plant 0001 (0001)", "Tools (01)", "Valve Set Prime (440)", "88.500,00 EUR", "88.500,00 EUR", "177,000 EA", "September 2019"],
+            ["September 2020", "Plant 0001 (0001)", "Tools (01)", "Valve Set Prime X (453)", "0,00 EUR", "0,00 EUR", "555,000 PC", "September 2019"],
+            ["September 2020", "Plant 0001 (0001)", "Tools (01)", "Serial Frame Delta (475)", "2,00 EUR", "2,00 EUR", "2,000 EA", "September 2019"],
+            ["September 2020", "Plant 0001 (0001)", "Tools (01)", "Material Hub Toronto (481)", "750,00 EUR", "750,00 EUR", "75,000 PC", "September 2019"],
+            ["September 2020", "Plant 0001 (0001)", "Tools (01)", "Bearing Set ROH-1 (174483)", "0,00 EUR", "0,00 EUR", "11,000 EA", "September 2019"],
+            ["September 2020", "Plant 0001 (0001)", "Tools (01)", "Bearing Set ROH-2 (174485)", "0,00 EUR", "0,00 EUR", "10,000 EA", "September 2019"],
+            ["September 2020", "Plant 0001 (0001)", "Tools (01)", "Motor FERT (175463)", "103,04 EUR", "103,04 EUR", "16,000 EA", "September 2019"],
+            ["September 2020", "Plant 0001 (0001)", "Tools (01)", "Tube Set ROH (175464)", "60,00 EUR", "60,00 EUR", "60,000 M", "September 2019"]
+          ],
+          "totals": ["", "", "", "Total", "84.178.078.307,15 EUR", "84.178.078.307,15 EUR", "", ""]
+        }
+      },
+      {
+        "id": "consumption-changes",
+        "label": "Consumption Changes",
+        "chartTitle": "2 Years in Months",
+        "legend": [
+          { "label": "Consumption (Prev. Period)", "color": "#5b95d1" },
+          { "label": "Consumption (Ref. Period)", "color": "#ef7836" }
+        ],
+        "chartBars": [
+          { "label": "Nov 2019", "previous": 82, "reference": 144 },
+          { "label": "Dec", "previous": 88, "reference": 159 },
+          { "label": "Jan 2020", "previous": 96, "reference": 166 },
+          { "label": "Feb", "previous": 102, "reference": 171 },
+          { "label": "Mar", "previous": 118, "reference": 182 },
+          { "label": "Apr", "previous": 121, "reference": 188 },
+          { "label": "May", "previous": 133, "reference": 191 },
+          { "label": "Jun", "previous": 148, "reference": 196 },
+          { "label": "Jul", "previous": 155, "reference": 201 },
+          { "label": "Aug", "previous": 162, "reference": 213 },
+          { "label": "Sep", "previous": 170, "reference": 219 }
+        ],
+        "pieTitle": "Consumption Share by Period",
+        "pieSegments": [
+          { "label": "Prev. Period", "value": 1375, "color": "#5b95d1" },
+          { "label": "Ref. Period", "value": 2030, "color": "#ef7836" }
+        ],
+        "table": {
+          "title": "Consumption Changes Table",
+          "columns": [
+            "Reference Period",
+            "Plant",
+            "Material Group",
+            "Material",
+            "Consumption (Ref. Period)",
+            "Consumption CC Currency",
+            "Consumption Quantity",
+            "Previous Period"
+          ],
+          "rows": [
+            ["September 2020", "Plant 0002 (0002)", "Electronics (02)", "Sensor Pack A", "3.820,00 EUR", "3.820,00 EUR", "150,000 EA", "September 2019"],
+            ["September 2020", "Plant 0002 (0002)", "Electronics (02)", "Sensor Pack B", "1.940,00 EUR", "1.940,00 EUR", "90,000 EA", "September 2019"],
+            ["September 2020", "Plant 0002 (0002)", "Electronics (02)", "Display Kit C", "5.110,00 EUR", "5.110,00 EUR", "260,000 EA", "September 2019"]
+          ],
+          "totals": ["", "", "", "Total", "10.870,00 EUR", "10.870,00 EUR", "", ""]
+        }
+      },
+      {
+        "id": "inventory-aging",
+        "label": "Inventory Aging Changes",
+        "chartTitle": "2 Years in Months",
+        "legend": [
+          { "label": "Aging (Prev. Period)", "color": "#5b95d1" },
+          { "label": "Aging (Ref. Period)", "color": "#ef7836" }
+        ],
+        "chartBars": [
+          { "label": "Nov 2019", "previous": 42, "reference": 66 },
+          { "label": "Dec", "previous": 45, "reference": 68 },
+          { "label": "Jan 2020", "previous": 49, "reference": 74 },
+          { "label": "Feb", "previous": 53, "reference": 78 },
+          { "label": "Mar", "previous": 56, "reference": 82 },
+          { "label": "Apr", "previous": 58, "reference": 84 },
+          { "label": "May", "previous": 61, "reference": 88 },
+          { "label": "Jun", "previous": 64, "reference": 90 },
+          { "label": "Jul", "previous": 66, "reference": 94 },
+          { "label": "Aug", "previous": 70, "reference": 98 },
+          { "label": "Sep", "previous": 73, "reference": 102 }
+        ],
+        "pieTitle": "Inventory Aging Share by Period",
+        "pieSegments": [
+          { "label": "Prev. Period", "value": 637, "color": "#5b95d1" },
+          { "label": "Ref. Period", "value": 924, "color": "#ef7836" }
+        ],
+        "table": {
+          "title": "Inventory Aging Changes Table",
+          "columns": [
+            "Reference Period",
+            "Plant",
+            "Aging Bucket",
+            "Material",
+            "Aging Value",
+            "Aging Currency",
+            "Aging Quantity",
+            "Previous Period"
+          ],
+          "rows": [
+            ["September 2020", "Plant 0003 (0003)", "181-360 Days", "Cable Kit Z", "920,00 EUR", "920,00 EUR", "48,000 EA", "September 2019"],
+            ["September 2020", "Plant 0003 (0003)", "361+ Days", "Bearing Group Y", "2.440,00 EUR", "2.440,00 EUR", "84,000 EA", "September 2019"]
+          ],
+          "totals": ["", "", "", "Total", "3.360,00 EUR", "3.360,00 EUR", "", ""]
+        }
+      },
+      {
+        "id": "inventory-turnover",
+        "label": "Inventory Turnover Changes",
+        "chartTitle": "2 Years in Months",
+        "legend": [
+          { "label": "Turnover (Prev. Period)", "color": "#5b95d1" },
+          { "label": "Turnover (Ref. Period)", "color": "#ef7836" }
+        ],
+        "chartBars": [
+          { "label": "Nov 2019", "previous": 31, "reference": 40 },
+          { "label": "Dec", "previous": 32, "reference": 42 },
+          { "label": "Jan 2020", "previous": 34, "reference": 45 },
+          { "label": "Feb", "previous": 35, "reference": 47 },
+          { "label": "Mar", "previous": 36, "reference": 49 },
+          { "label": "Apr", "previous": 37, "reference": 50 },
+          { "label": "May", "previous": 38, "reference": 52 },
+          { "label": "Jun", "previous": 40, "reference": 54 },
+          { "label": "Jul", "previous": 41, "reference": 56 },
+          { "label": "Aug", "previous": 43, "reference": 59 },
+          { "label": "Sep", "previous": 44, "reference": 62 }
+        ],
+        "pieTitle": "Inventory Turnover Share by Period",
+        "pieSegments": [
+          { "label": "Prev. Period", "value": 411, "color": "#5b95d1" },
+          { "label": "Ref. Period", "value": 556, "color": "#ef7836" }
+        ],
+        "table": {
+          "title": "Inventory Turnover Changes Table",
+          "columns": [
+            "Reference Period",
+            "Plant",
+            "Planner",
+            "Material",
+            "Turnover Value",
+            "Turnover Currency",
+            "Turnover Ratio",
+            "Previous Period"
+          ],
+          "rows": [
+            ["September 2020", "Plant 0004 (0004)", "Planner 01", "Cover Plate X", "410,00 EUR", "410,00 EUR", "1,8", "September 2019"],
+            ["September 2020", "Plant 0004 (0004)", "Planner 01", "Seal Group T", "690,00 EUR", "690,00 EUR", "2,2", "September 2019"]
+          ],
+          "totals": ["", "", "", "Total", "1.100,00 EUR", "1.100,00 EUR", "", ""]
+        }
+      },
+      {
+        "id": "range-of-coverage",
+        "label": "Range of Coverage Changes",
+        "chartTitle": "2 Years in Months",
+        "legend": [
+          { "label": "Coverage (Prev. Period)", "color": "#5b95d1" },
+          { "label": "Coverage (Ref. Period)", "color": "#ef7836" }
+        ],
+        "chartBars": [
+          { "label": "Nov 2019", "previous": 57, "reference": 91 },
+          { "label": "Dec", "previous": 60, "reference": 93 },
+          { "label": "Jan 2020", "previous": 62, "reference": 95 },
+          { "label": "Feb", "previous": 65, "reference": 98 },
+          { "label": "Mar", "previous": 68, "reference": 102 },
+          { "label": "Apr", "previous": 70, "reference": 104 },
+          { "label": "May", "previous": 73, "reference": 108 },
+          { "label": "Jun", "previous": 75, "reference": 111 },
+          { "label": "Jul", "previous": 79, "reference": 114 },
+          { "label": "Aug", "previous": 82, "reference": 118 },
+          { "label": "Sep", "previous": 85, "reference": 120 }
+        ],
+        "pieTitle": "Range of Coverage Share by Period",
+        "pieSegments": [
+          { "label": "Prev. Period", "value": 776, "color": "#5b95d1" },
+          { "label": "Ref. Period", "value": 1154, "color": "#ef7836" }
+        ],
+        "table": {
+          "title": "Range of Coverage Changes Table",
+          "columns": [
+            "Reference Period",
+            "Plant",
+            "Coverage Band",
+            "Material",
+            "Coverage Value",
+            "Coverage Currency",
+            "Coverage Quantity",
+            "Previous Period"
+          ],
+          "rows": [
+            ["September 2020", "Plant 0005 (0005)", "High Coverage", "Pipe Module L", "1.420,00 EUR", "1.420,00 EUR", "62,000 EA", "September 2019"],
+            ["September 2020", "Plant 0005 (0005)", "Critical Coverage", "Pipe Module M", "2.110,00 EUR", "2.110,00 EUR", "95,000 EA", "September 2019"]
+          ],
+          "totals": ["", "", "", "Total", "3.530,00 EUR", "3.530,00 EUR", "", ""]
+        }
+      }
+    ],
+    "copyText": "Analytical List Page\nEstrutura com filtros superiores, categorias laterais, alternancia entre grafico e lista e troca do estilo do grafico entre barras e pizza."
+  }
+}

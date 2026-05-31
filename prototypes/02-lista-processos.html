@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZHUB | Lista de Processos</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="shell-bar">
+      <div class="shell-bar__title">
+        <div class="shell-bar__logo">Z</div>
+        <div>
+          <strong>ZHUB Platform</strong>
+          <div class="muted">List Report</div>
+        </div>
+      </div>
+      <div class="shell-bar__actions">
+        <span class="search-chip">Pesquisar ID, empresa, tipo ou responsável</span>
+        <a class="button button--secondary" href="../index.html">Voltar</a>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="page-header">
+        <div>
+          <span class="badge">Lista</span>
+          <h1>Processos monitorados</h1>
+          <p>Template focado em filtro, ação em massa e inspeção rápida de status.</p>
+        </div>
+        <div class="inline-actions">
+          <a class="button button--primary" href="./03-detalhe-processo.html">Abrir processo</a>
+          <a class="button button--ghost" href="./04-aprovacao-workflow.html">Ir para aprovações</a>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="filters-row">
+          <div class="field">
+            <label>Status</label>
+            <span>Todos os status</span>
+          </div>
+          <div class="field">
+            <label>Tipo</label>
+            <span>Cadastro e Procurement</span>
+          </div>
+          <div class="field">
+            <label>Empresa</label>
+            <span>1000 / 2000 / 3000</span>
+          </div>
+          <div class="field">
+            <label>Responsável</label>
+            <span>Meu time</span>
+          </div>
+          <div class="field">
+            <label>Período</label>
+            <span>Últimos 30 dias</span>
+          </div>
+        </div>
+        <div class="toolbar" style="margin-top: 1rem;">
+          <span class="tab is-active">Todos (184)</span>
+          <span class="tab">Críticos (9)</span>
+          <span class="tab">Em aprovação (17)</span>
+          <span class="tab">Concluídos (112)</span>
+        </div>
+      </section>
+
+      <section class="table-card" style="margin-top: 1.25rem;">
+        <div class="toolbar">
+          <strong>Itens</strong>
+          <div class="inline-actions">
+            <span class="mini-card">Exportar</span>
+            <span class="mini-card">Atribuir</span>
+            <span class="mini-card">Atualizar status</span>
+          </div>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Descrição</th>
+              <th>Empresa</th>
+              <th>Responsável</th>
+              <th>Prazo</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ZP-20384</td>
+              <td>Cadastro de fornecedor Atlas Parts</td>
+              <td>1000</td>
+              <td>Marina Lopes</td>
+              <td>Hoje, 16:00</td>
+              <td><span class="status-pill status-pill--warning">Em aprovação</span></td>
+            </tr>
+            <tr>
+              <td>ZP-20372</td>
+              <td>Integração de pedido com Ariba</td>
+              <td>2000</td>
+              <td>Felipe Sato</td>
+              <td>Hoje, 14:45</td>
+              <td><span class="status-pill status-pill--error">Atrasado</span></td>
+            </tr>
+            <tr>
+              <td>ZP-20359</td>
+              <td>Atualização de centro de custo</td>
+              <td>3000</td>
+              <td>Daniela Cruz</td>
+              <td>31/05, 10:00</td>
+              <td><span class="status-pill status-pill--info">Em processamento</span></td>
+            </tr>
+            <tr>
+              <td>ZP-20311</td>
+              <td>Revalidação fiscal de contrato</td>
+              <td>1000</td>
+              <td>Lucas Neri</td>
+              <td>01/06, 09:00</td>
+              <td><span class="status-pill status-pill--success">Concluído</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
